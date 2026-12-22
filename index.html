@@ -46,6 +46,7 @@ header::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%
 .ph.mul img{mix-blend-mode:multiply;filter:none}
 .card.have .ph{opacity:.38;filter:grayscale(1)}.card.have h2{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}.d.got{color:var(--ink);font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:inline-block;border:1px solid var(--ink);padding:2px 8px;margin-top:4px}
 @media (max-width:600px){.grid{gap:14px 10px}.card{height:calc((100svh - 140px)/2);display:flex;flex-direction:column}.ph{aspect-ratio:auto;flex:1;min-height:0}.meta{flex:none;height:92px;overflow:hidden}h2,.d{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.d{-webkit-line-clamp:2}.d.got{display:inline-block}header{margin-bottom:16px}}
+@media (max-width:600px){.card.full .meta{height:auto}.card.full .d{-webkit-line-clamp:unset;display:block}}
 </style>
 </head>
 <body>
@@ -74,7 +75,7 @@ var items=[
   {t:"Уколы в нижнюю треть лица", d:"чтобы убрать второй подбородок", img:"inject", k:"mul", have:false},
   {t:"LED-маска для лица OLZORI Lumino", d:"светодиодная маска", img:"ledmask", k:"cut", have:false},
   {t:"Занятия по теннису", d:"абонемент", img:"tennis", k:"mul", have:false},
-  {t:"Дом с террасой", d:"ха-ха. но вообще-то не шутка", img:"house", k:"photo", have:false},
+  {t:"Дом с террасой", d:"ха-ха. это как бы шутка, но и не шутка: надеюсь, когда-нибудь он у нас правда будет", img:"house", k:"photo", full:true, have:false},
   {t:"Занятия по танцам", d:"абонемент", img:"dance-ballroom", k:"mul", have:false},
   {t:"Набор кистей PRO", d:"Panfilovskaya Brushes · PNFL", img:"brushes", k:"photo", have:false}
 ];
@@ -82,7 +83,7 @@ var items=[
 var g=document.getElementById('g');
 var list=items.filter(function(x){return !x.have}).concat(items.filter(function(x){return x.have}));
 list.forEach(function(it,i){
-var d=document.createElement('div');d.className='card'+(it.have?' have':'');
+var d=document.createElement('div');d.className='card'+(it.have?' have':'')+(it.full?' full':'');
 d.innerHTML='<div class="ph '+(it.k==='photo'?'photo':'fit cut'+(it.k==='mul'?' mul':''))+'"><img loading="lazy" alt=""></div><div class="meta"><span class="n">'+String(i+1).padStart(2,'0')+'</span><div><h2></h2><p class="d"></p></div></div>';
 var im=d.querySelector('img');im.src='img/'+it.img+'.webp';im.alt=it.t;
 d.querySelector('h2').textContent=it.t;
